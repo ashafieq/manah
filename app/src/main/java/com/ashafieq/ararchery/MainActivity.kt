@@ -1,115 +1,74 @@
 package com.ashafieq.ararchery
 
-import android.Manifest
+import android.graphics.Color
 import android.os.Bundle
-import android.util.Log
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
-import androidx.camera.core.*
-import androidx.camera.lifecycle.ProcessCameraProvider
-import androidx.camera.view.PreviewView
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.viewinterop.AndroidView
-import androidx.core.content.ContextCompat
-import com.google.mediapipe.framework.image.MPImageFactory
-import com.google.mediapipe.tasks.components.containers.NormalizedLandmark
-import com.google.mediapipe.tasks.vision.core.BaseOptions
-import com.google.mediapipe.tasks.vision.core.RunningMode
-import com.google.mediapipe.tasks.vision.poselandmarker.PoseLandmarker
-import com.google.mediapipe.tasks.vision.poselandmarker.PoseLandmarkerOptions
-import java.util.concurrent.ExecutorService
-import java.util.concurrent.Executors
+import android.view.MenuItem
+import android.view.View
+import androidx.appcompat.app.AppCompatActivity
+import androidx.fragment.app.FragmentTransaction
+import com.ashafieq.ararchery.databinding.ActivityMainBinding
+import com.ashafieq.ararchery.fragment.FragmentScore
+import com.ashafieq.ararchery.fragment.FragmentTrack
+import com.google.android.material.navigation.NavigationBarView
 
-class MainActivity : ComponentActivity() {
+class MainActivity : AppCompatActivity(), NavigationBarView.OnItemSelectedListener {
 
-    private lateinit var poseLandmarker: PoseLandmarker
-    private lateinit var cameraExecutor: ExecutorService
+    lateinit var b: ActivityMainBinding
+
+    lateinit var fTrack: FragmentTrack
+    lateinit var fScore: FragmentScore
+    lateinit var ft : FragmentTransaction
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        requestPermissions(arrayOf(Manifest.permission.CAMERA), 10)
+        b = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(b.root)
 
-        // Init executor & PoseLandmarker
-        cameraExecutor = Executors.newSingleThreadExecutor()
-        setupPoseLandmarker()
 
-        setContent {
-            CameraPreviewView(poseLandmarker, cameraExecutor)
+        b.bottomNavigationView.setOnItemSelectedListener(this)
+
+        fTrack = FragmentTrack()
+        fScore = FragmentScore()
+
+        b.bottomNavigationView.setSelectedItemId(R.id.nav_track)
+
+        ft = supportFragmentManager.beginTransaction()
+
+
+        // Tampilkan fragment
+        supportFragmentManager.beginTransaction()
+            .replace(R.id.frameLayout, fTrack)
+            .commit()
+
+        // Tampilkan background putih dan buat layout terlihat
+        b.frameLayout.setBackgroundColor(Color.WHITE)
+        b.frameLayout.visibility = View.VISIBLE
+
+    }
+
+    override fun onNavigationItemSelected(item: MenuItem): Boolean {
+        when(item.itemId){
+            R.id.nav_track -> {
+
+                supportFragmentManager.beginTransaction()
+                    .replace(R.id.frameLayout, fTrack)
+                    .commit()
+
+                b.frameLayout.setBackgroundColor(Color.WHITE)
+                b.frameLayout.visibility = View.VISIBLE
+            }
+            R.id.nav_scor -> {
+
+                supportFragmentManager.beginTransaction()
+                    .replace(R.id.frameLayout, fScore)
+                    .commit()
+
+                b.frameLayout.setBackgroundColor(Color.WHITE)
+                b.frameLayout.visibility = View.VISIBLE
+            }
+
         }
+        return true
     }
 
-    private fun setupPoseLandmarker() {
-        val options = PoseLandmarkerOptions.builder()
-            .setBaseOptions(
-                BaseOptions.builder()
-                    .setModelAssetPath("pose_landmarker_lite.task")
-                    .build()
-            )
-            .setRunningMode(RunningMode.LIVE_STREAM)
-            .setMinPoseDetectionConfidence(0.5f)
-            .setMinPosePresenceConfidence(0.5f)
-            .setMinTrackingConfidence(0.5f)
-            .build()
-
-        poseLandmarker = PoseLandmarker.createFromOptions(this, options)
-    }
-
-    override fun onDestroy() {
-        super.onDestroy()
-        cameraExecutor.shutdown()
-    }
-}
-fun processImageProxy(poseLandmarker: PoseLandmarker, imageProxy: ImageProxy) {
-    val mediaImage = imageProxy.image ?: run {
-        imageProxy.close()
-        return
-    }
-
-    val mpImage = MPImageFactory.create(mediaImage, imageProxy.imageInfo.rotationDegrees)
-
-    poseLandmarker.detectAsync(mpImage, System.currentTimeMillis()) { result, _ ->
-        result?.landmarks()?.firstOrNull()?.forEachIndexed { index, landmark: NormalizedLandmark ->
-            Log.d("POSE", "Landmark[$index]: (${landmark.x()}, ${landmark.y()})")
-        }
-    }
-
-    imageProxy.close()
-}
-
-@Composable
-fun CameraPreviewView(poseLandmarker: PoseLandmarker, cameraExecutor: ExecutorService) {
-    val context = LocalContext.current
-
-    AndroidView(
-        factory = {
-            val previewView = PreviewView(it)
-            val cameraProviderFuture = ProcessCameraProvider.getInstance(context)
-
-            cameraProviderFuture.addListener({
-                val cameraProvider = cameraProviderFuture.get()
-                val preview = Preview.Builder().build()
-                preview.setSurfaceProvider(previewView.surfaceProvider)
-
-                val imageAnalysis = ImageAnalysis.Builder()
-                    .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
-                    .build()
-
-                imageAnalysis.setAnalyzer(cameraExecutor) { imageProxy ->
-                    processImageProxy(poseLandmarker, imageProxy)
-                }
-
-                val cameraSelector = CameraSelector.DEFAULT_BACK_CAMERA
-                cameraProvider.unbindAll()
-                cameraProvider.bindToLifecycle(
-                    context as ComponentActivity, cameraSelector, preview, imageAnalysis
-                )
-            }, ContextCompat.getMainExecutor(context))
-
-            previewView
-        },
-        modifier = Modifier.fillMaxSize()
-    )
 }

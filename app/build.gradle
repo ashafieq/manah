@@ -23,7 +23,7 @@ android {
     }
 
     buildFeatures {
-        compose true
+        viewBinding true
     }
 
     composeOptions {
@@ -73,6 +73,9 @@ dependencies {
 
     // MediaPipe Tasks Vision
     implementation "com.google.mediapipe:tasks-vision:0.10.18"
+    // MediaPipe Solution API (untuk Pose)
+    implementation "com.google.mediapipe:mediapipe-framework:0.10.14"
+    implementation "com.google.mediapipe:mediapipe-solutions:0.10.14"
 
     // Kotlin Coroutines
     implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3"
@@ -80,4 +83,5 @@ dependencies {
     // Debug only
     debugImplementation "androidx.compose.ui:ui-tooling:1.5.4"
     debugImplementation "androidx.compose.ui:ui-test-manifest:1.5.4"
+
 }
