@@ -1,0 +1,15 @@
+buildscript {
+    ext {
+        compose_ui_version = '1.5.4'
+        kotlin_version = '1.9.20'
+    }
+    repositories {
+        google()
+        mavenCentral()
+        maven { url 'https://storage.googleapis.com/mediapipe-repo' } // MediaPipe repo
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.2.2'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+    }
+}
