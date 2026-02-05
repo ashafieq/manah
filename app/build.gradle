@@ -74,8 +74,8 @@ dependencies {
     // MediaPipe Tasks Vision
     implementation "com.google.mediapipe:tasks-vision:0.10.18"
     // MediaPipe Solution API (untuk Pose)
-    implementation "com.google.mediapipe:mediapipe-framework:0.10.14"
-    implementation "com.google.mediapipe:mediapipe-solutions:0.10.14"
+    implementation 'com.google.mediapipe:tasks-core:0.10.18'
+
 
     // Kotlin Coroutines
     implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3"
