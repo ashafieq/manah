@@ -13,7 +13,6 @@ import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
-import com.ashafieq.ararchery.MainActivity
 import com.ashafieq.ararchery.databinding.FragmentTrackBinding
 import com.google.mediapipe.framework.image.BitmapImageBuilder
 import com.google.mediapipe.framework.image.MPImage
@@ -26,7 +25,7 @@ import com.google.mediapipe.tasks.vision.poselandmarker.PoseLandmarkerResult
 import java.io.ByteArrayOutputStream
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
-import kotlin.math.abs
+import kotlin.math.*
 
 class FragmentTrack : Fragment() {
 
@@ -40,9 +39,32 @@ class FragmentTrack : Fragment() {
     private var lastWarningTime = 0L
     private val warningCooldown = 2000L
 
-    // === FPS ===
-    private var lastFrameTime = 0L
-    private var fps = 0
+    // === Enhanced State Tracking ===
+    private var stateConfidence = 0f
+    private val confidenceThreshold = 0.7f
+
+    // Smoothing untuk mengurangi jitter
+    private val historicalPositions = mutableListOf<ArcheryPoseData>()
+    private val historySize = 5
+
+    // Tracking waktu untuk velocity
+    private var lastPoseTime = 0L
+    private var lastWristPosition: Pair<Float, Float>? = null
+
+    // Anchor detection
+    private var anchorDetected = false
+    private var anchorStartTime = 0L
+    private val minAnchorTime = 300L // ms minimum di anchor
+
+    // === Data Class untuk Pose ===
+    data class ArcheryPoseData(
+        val wristX: Float,
+        val wristY: Float,
+        val elbowAngle: Float,
+        val shoulderDistance: Float,
+        val handToFaceDistance: Float,
+        val timestamp: Long
+    )
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -114,21 +136,23 @@ class FragmentTrack : Fragment() {
             .setBaseOptions(baseOptions)
             .setRunningMode(RunningMode.LIVE_STREAM)
             .setResultListener { result: PoseLandmarkerResult, _: MPImage ->
-
                 val landmarks = result.landmarks().firstOrNull() ?: return@setResultListener
 
-                val newState = detectArcheryPhase(landmarks)
+                // ✅ PANGGIL function simplified (BUKAN yang enhanced)
+                val newState = detectArcheryPhaseSimplified(landmarks)
                 val warning = detectPostureWarning(landmarks)
 
-                // Hitung tembakan
-                if (newState == "released" && currentState != "released") {
+                // Hitung tembakan dengan validasi
+                if (newState == "released" && currentState == "anchor") {
                     shotCount++
+                    Log.d("ArcheryDetection", "🎯 Shot detected! Total: $shotCount")
                 }
+
                 currentState = newState
 
                 requireActivity().runOnUiThread {
                     b.overlay.landmarks = landmarks
-                    b.overlay.phaseText = currentState
+                    b.overlay.phaseText = "$currentState"
                     b.overlay.shotCount = shotCount
 
                     val now = System.currentTimeMillis()
@@ -137,6 +161,9 @@ class FragmentTrack : Fragment() {
                         Toast.makeText(requireContext(), warning, Toast.LENGTH_SHORT).show()
                     }
                 }
+            }
+            .setErrorListener { error ->
+                Log.e("PoseLandmarker", "Error: ${error.message}")
             }
             .build()
 
@@ -148,38 +175,259 @@ class FragmentTrack : Fragment() {
         override fun analyze(imageProxy: ImageProxy) {
             val mediaImage = imageProxy.image ?: return imageProxy.close()
 
-            // Convert image → bitmap → MPImage
             val bitmap = toBitmap(mediaImage)
             val mpImage = BitmapImageBuilder(bitmap).build()
 
             poseLandmarker?.detectAsync(mpImage, System.currentTimeMillis())
-
-
 
             imageProxy.close()
         }
     }
 
     // ====================
-    // LOGIKA FASE PANAHAN
+    // ENHANCED ARCHERY PHASE DETECTION
     // ====================
-    private fun detectArcheryPhase(landmarks: List<NormalizedLandmark>): String {
-        // PERBAIKAN: Gunakan Index 19 (Left Index) untuk mendeteksi Tangan Kanan user (karena efek Mirror Kamera Depan)
-        val nose = landmarks.getOrNull(0) ?: return "idle"
-        val activeHandIndex = landmarks.getOrNull(19) ?: return "idle" // Index 19 = Left Index (Mapping ke Tangan Kanan real)
 
-        val distX = abs(activeHandIndex.x() - nose.x())
+    private fun extractPoseData(landmarks: List<NormalizedLandmark>): ArcheryPoseData? {
+        // Landmark indices (mirrored for front camera)
+        val rightWrist = landmarks.getOrNull(16) ?: return null  // Drawing hand
+        val rightElbow = landmarks.getOrNull(14) ?: return null
+        val rightShoulder = landmarks.getOrNull(12) ?: return null
+        val leftWrist = landmarks.getOrNull(15) ?: return null   // Bow hand
+        val leftShoulder = landmarks.getOrNull(11) ?: return null
+        val nose = landmarks.getOrNull(0) ?: return null
 
-        return when {
-            distX < 0.05 && currentState == "idle" -> "pulling"
-            distX > 0.10 && currentState == "pulling" -> "released"
-            distX > 0.20 -> "idle"
-            else -> currentState
-        }
+        // Calculate elbow angle (important for draw detection)
+        val elbowAngle = calculateAngle(
+            rightShoulder.x(), rightShoulder.y(),
+            rightElbow.x(), rightElbow.y(),
+            rightWrist.x(), rightWrist.y()
+        )
+
+        // Distance between shoulders (for normalization)
+        val shoulderDistance = sqrt(
+            (rightShoulder.x() - leftShoulder.x()).pow(2) +
+                    (rightShoulder.y() - leftShoulder.y()).pow(2)
+        )
+
+        // Hand to face distance (anchor detection)
+        val handToFaceDistance = sqrt(
+            (rightWrist.x() - nose.x()).pow(2) +
+                    (rightWrist.y() - nose.y()).pow(2)
+        )
+
+        return ArcheryPoseData(
+            wristX = rightWrist.x(),
+            wristY = rightWrist.y(),
+            elbowAngle = elbowAngle,
+            shoulderDistance = shoulderDistance,
+            handToFaceDistance = handToFaceDistance,
+            timestamp = System.currentTimeMillis()
+        )
     }
 
     // ====================
-    // DETEKSI POSTUR
+    // SIMPLIFIED ARCHERY PHASE DETECTION
+    // ====================
+
+    private fun detectArcheryPhaseSimplified(landmarks: List<NormalizedLandmark>): String {
+        // Key landmarks (remember: mirrored for front camera)
+        val rightWrist = landmarks.getOrNull(16) ?: return currentState  // Drawing hand
+        val rightElbow = landmarks.getOrNull(14) ?: return currentState
+        val rightShoulder = landmarks.getOrNull(12) ?: return currentState
+        val nose = landmarks.getOrNull(0) ?: return currentState
+
+        // Calculate key metrics
+        val handToFaceX = abs(rightWrist.x() - nose.x())
+        val handToFaceY = abs(rightWrist.y() - nose.y())
+        val handToFaceDistance = sqrt(handToFaceX.pow(2) + handToFaceY.pow(2))
+
+        val elbowAngle = calculateAngle(
+            rightShoulder.x(), rightShoulder.y(),
+            rightElbow.x(), rightElbow.y(),
+            rightWrist.x(), rightWrist.y()
+        )
+
+        // Hand height relative to shoulder
+        val handAboveShoulder = rightWrist.y() < rightShoulder.y()
+
+        // Calculate velocity
+        val currentTime = System.currentTimeMillis()
+        var velocity = 0f
+        if (lastWristPosition != null && lastPoseTime > 0) {
+            val timeDelta = (currentTime - lastPoseTime) / 1000f
+            if (timeDelta > 0) {
+                val distance = sqrt(
+                    (rightWrist.x() - lastWristPosition!!.first).pow(2) +
+                            (rightWrist.y() - lastWristPosition!!.second).pow(2)
+                )
+                velocity = distance / timeDelta
+            }
+        }
+        lastWristPosition = Pair(rightWrist.x(), rightWrist.y())
+        lastPoseTime = currentTime
+
+        // Debug log
+        Log.d("ArcheryPhase", """
+        Current: $currentState
+        handToFace: ${String.format("%.3f", handToFaceDistance)}
+        elbowAngle: ${elbowAngle.toInt()}°
+        velocity: ${String.format("%.3f", velocity)}
+        handRaised: $handAboveShoulder
+    """.trimIndent())
+
+        // State machine with clear conditions
+        return when (currentState) {
+            "idle" -> {
+                // Move to setup when hands are raised
+                if (handAboveShoulder && elbowAngle > 100) {
+                    Log.d("ArcheryPhase", "✅ idle → setup")
+                    "setup"
+                } else {
+                    "idle"
+                }
+            }
+
+            "setup" -> {
+                // Move to pulling when hand starts moving toward face
+                if (handToFaceDistance < 0.35f && elbowAngle < 150) {
+                    Log.d("ArcheryPhase", "✅ setup → pulling")
+                    "pulling"
+                }
+                // Back to idle if hands drop
+                else if (!handAboveShoulder) {
+                    Log.d("ArcheryPhase", "⬅️ setup → idle")
+                    "idle"
+                }
+                else {
+                    "setup"
+                }
+            }
+
+            "pulling" -> {
+                // Move to anchor when hand is very close to face
+                if (handToFaceDistance < 0.18f && velocity < 0.03f) {
+                    Log.d("ArcheryPhase", "✅ pulling → anchor")
+                    anchorDetected = true
+                    anchorStartTime = System.currentTimeMillis()
+                    "anchor"
+                }
+                // Back to setup if hand moves away
+                else if (handToFaceDistance > 0.30f) {
+                    Log.d("ArcheryPhase", "⬅️ pulling → setup")
+                    "setup"
+                }
+                else {
+                    "pulling"
+                }
+            }
+
+            "anchor" -> {
+                // Check if held for minimum time
+                val anchorDuration = System.currentTimeMillis() - anchorStartTime
+                val anchorStable = anchorDuration > minAnchorTime
+
+                // Move to released when hand moves away quickly
+                if (handToFaceDistance > 0.18f && velocity > 0.03f && anchorStable) {
+                    Log.d("ArcheryPhase", "✅ anchor → released 🎯")
+                    "released"
+                }
+                // Back to pulling if lost anchor too early
+                else if (handToFaceDistance > 0.20f && !anchorStable) {
+                    Log.d("ArcheryPhase", "⬅️ anchor → pulling")
+                    anchorDetected = false
+                    "pulling"
+                }
+                else {
+                    "anchor"
+                }
+            }
+
+            "released" -> {
+                // Return to idle after short delay
+                if (handToFaceDistance > 0.30f || !handAboveShoulder) {
+                    Log.d("ArcheryPhase", "✅ released → idle")
+                    "idle"
+                } else {
+                    "released"
+                }
+            }
+
+            else -> "idle"
+        }
+    }
+
+
+    // ====================
+    // HELPER FUNCTIONS
+    // ====================
+
+    private fun calculateAngle(
+        x1: Float, y1: Float,
+        x2: Float, y2: Float,
+        x3: Float, y3: Float
+    ): Float {
+        val angle1 = atan2((y1 - y2).toDouble(), (x1 - x2).toDouble())
+        val angle2 = atan2((y3 - y2).toDouble(), (x3 - x2).toDouble())
+        var angle = Math.toDegrees(abs(angle1 - angle2))
+        if (angle > 180) angle = 360 - angle
+        return angle.toFloat()
+    }
+
+    private fun addToHistory(poseData: ArcheryPoseData) {
+        historicalPositions.add(poseData)
+        if (historicalPositions.size > historySize) {
+            historicalPositions.removeAt(0)
+        }
+    }
+
+    private fun getSmoothedPose(): ArcheryPoseData? {
+        if (historicalPositions.isEmpty()) return null
+
+        val avgWristX = historicalPositions.map { it.wristX }.average().toFloat()
+        val avgWristY = historicalPositions.map { it.wristY }.average().toFloat()
+        val avgElbowAngle = historicalPositions.map { it.elbowAngle }.average().toFloat()
+        val avgShoulderDist = historicalPositions.map { it.shoulderDistance }.average().toFloat()
+        val avgHandToFace = historicalPositions.map { it.handToFaceDistance }.average().toFloat()
+
+        return ArcheryPoseData(
+            wristX = avgWristX,
+            wristY = avgWristY,
+            elbowAngle = avgElbowAngle,
+            shoulderDistance = avgShoulderDist,
+            handToFaceDistance = avgHandToFace,
+            timestamp = System.currentTimeMillis()
+        )
+    }
+
+    private fun calculateWristVelocity(currentPose: ArcheryPoseData): Float {
+        val lastPos = lastWristPosition
+        val currentTime = System.currentTimeMillis()
+
+        if (lastPos == null || lastPoseTime == 0L) {
+            lastWristPosition = Pair(currentPose.wristX, currentPose.wristY)
+            lastPoseTime = currentTime
+            return 0f
+        }
+
+        val timeDelta = (currentTime - lastPoseTime) / 1000f // seconds
+        if (timeDelta == 0f) return 0f
+
+        val distance = sqrt(
+            (currentPose.wristX - lastPos.first).pow(2) +
+                    (currentPose.wristY - lastPos.second).pow(2)
+        )
+
+        val velocity = distance / timeDelta
+
+        lastWristPosition = Pair(currentPose.wristX, currentPose.wristY)
+        lastPoseTime = currentTime
+
+        return velocity
+    }
+
+    // ====================
+    // DETEKSI POSTUR (Existing code)
     // ====================
     private fun detectPostureWarning(landmarks: List<NormalizedLandmark>): String? {
         val leftShoulder = landmarks.getOrNull(11) ?: return null
@@ -200,9 +448,6 @@ class FragmentTrack : Fragment() {
         }
     }
 
-    // ====================
-    // Fungsi Convert Image
-    // ====================
     private fun toBitmap(image: Image): Bitmap {
         val yBuffer = image.planes[0].buffer
         val uBuffer = image.planes[1].buffer
@@ -225,7 +470,7 @@ class FragmentTrack : Fragment() {
 
         val matrix = Matrix().apply {
             postRotate(270f)
-            postScale(-1f, 1f) // mirror kamera depan
+            postScale(-1f, 1f)
         }
 
         return Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, matrix, true)
