@@ -1,0 +1,890 @@
+> Task :app:clean
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors
+> Task :app:dataBindingMergeDependencyArtifactsDebug
+> Task :app:generateDebugResValues
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:mapDebugSourceSetPaths
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:parseDebugLocalResources
+> Task :app:extractDeepLinksDebug
+> Task :app:checkDebugAarMetadata
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:javaPreCompileDebug
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:desugarDebugFileDependencies
+> Task :app:mergeDebugResources
+> Task :app:checkDebugDuplicateClasses
+> Task :app:dataBindingGenBaseClassesDebug
+> Task :app:mergeDebugJniLibFolders
+> Task :app:mergeLibDexDebug
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:processDebugManifestForPackage
+> Task :app:mergeDebugNativeLibs
+> Task :app:compressDebugAssets
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libimage_processing_util_jni.so, libmediapipe_tasks_vision_jni.so.
+
+> Task :app:processDebugResources
+
+> Task :app:compileDebugKotlin FAILED
+.\gradlew.bat : e: file:///C:
+/Users/Ashafieq/AndroidStudio
+Projects/ARArchery/app/src/ma
+in/java/com/ashafieq/ararcher
+y/fragment/FragmentScore.kt:2
+4:84 Unresolved reference: R
+At line:1 char:1
++ .\gradlew.bat clean 
+:app:assembleDebug 
+--stacktrace 2>&1 | Out-File 
+- ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo           
+   : NotSpecified: (e: file  
+  :///C:/U...ed reference:   
+  R:String) [], RemoteExc    
+eption
+    + FullyQualifiedErrorId  
+   : NativeCommandError
+ 
+e: file:///C:/Users/Ashafieq/
+AndroidStudioProjects/ARArche
+ry/app/src/main/java/com/asha
+fieq/ararchery/fragment/Fragm
+entScore.kt:29:84 Unresolved 
+reference: R
+
+> Task :app:mergeExtDexDebug
+[Incubating] Problems report is available at: file:///C:/Users/Ashafieq/AndroidStudioProjects/ARArchery/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with 
+an exception.
+
+* What went wrong:
+Execution failed for task 
+':app:compileDebugKotlin'.
+> A failure occurred while 
+executing org.jetbrains.kotli
+n.compilerRunner.GradleCompil
+erRunnerWithWorkers$GradleKot
+linCompilerWorkAction
+   > Compilation error. See 
+log for more details
+
+* Try:
+> Run with --info or --debug 
+option to get more log 
+output.
+> Run with --scan to get 
+full insights.
+> Get more help at 
+https://help.gradle.org.
+
+* Exception is:
+org.gradle.api.tasks.TaskExec
+utionException: Execution 
+failed for task 
+':app:compileDebugKotlin'.
+	at org.gradle.api.internal.t
+asks.execution.ExecuteActions
+TaskExecuter.lambda$executeIf
+Valid$1(ExecuteActionsTaskExe
+cuter.java:130)
+	at org.gradle.internal.Try$F
+ailure.ifSuccessfulOrElse(Try
+.java:293)
+	at org.gradle.api.internal.t
+asks.execution.ExecuteActions
+TaskExecuter.executeIfValid(E
+xecuteActionsTaskExecuter.jav
+a:128)
+	at org.gradle.api.internal.t
+asks.execution.ExecuteActions
+TaskExecuter.execute(ExecuteA
+ctionsTaskExecuter.java:116)
+	at org.gradle.api.internal.t
+asks.execution.FinalizeProper
+tiesTaskExecuter.execute(Fina
+lizePropertiesTaskExecuter.ja
+va:46)
+	at org.gradle.api.internal.t
+asks.execution.ResolveTaskExe
+cutionModeExecuter.execute(Re
+solveTaskExecutionModeExecute
+r.java:51)
+	at org.gradle.api.internal.t
+asks.execution.SkipTaskWithNo
+ActionsExecuter.execute(SkipT
+askWithNoActionsExecuter.java
+:57)
+	at org.gradle.api.internal.t
+asks.execution.SkipOnlyIfTask
+Executer.execute(SkipOnlyIfTa
+skExecuter.java:74)
+	at org.gradle.api.internal.t
+asks.execution.CatchException
+TaskExecuter.execute(CatchExc
+eptionTaskExecuter.java:36)
+	at org.gradle.api.internal.t
+asks.execution.EventFiringTas
+kExecuter$1.executeTask(Event
+FiringTaskExecuter.java:77)
+	at org.gradle.api.internal.t
+asks.execution.EventFiringTas
+kExecuter$1.call(EventFiringT
+askExecuter.java:55)
+	at org.gradle.api.internal.t
+asks.execution.EventFiringTas
+kExecuter$1.call(EventFiringT
+askExecuter.java:52)
+	at org.gradle.internal.opera
+tions.DefaultBuildOperationRu
+nner$CallableBuildOperationWo
+rker.execute(DefaultBuildOper
+ationRunner.java:209)
+	at org.gradle.internal.opera
+tions.DefaultBuildOperationRu
+nner$CallableBuildOperationWo
+rker.execute(DefaultBuildOper
+ationRunner.java:204)
+	at org.gradle.internal.opera
+tions.DefaultBuildOperationRu
+nner$2.execute(DefaultBuildOp
+erationRunner.java:66)
+	at org.gradle.internal.opera
+tions.DefaultBuildOperationRu
+nner$2.execute(DefaultBuildOp
+erationRunner.java:59)
+	at org.gradle.internal.opera
+tions.DefaultBuildOperationRu
+nner.execute(DefaultBuildOper
+ationRunner.java:166)
+	at org.gradle.internal.opera
+tions.DefaultBuildOperationRu
+nner.execute(DefaultBuildOper
+ationRunner.java:59)
+	at org.gradle.internal.opera
+tions.DefaultBuildOperationRu
+nner.call(DefaultBuildOperati
+onRunner.java:53)
+	at org.gradle.api.internal.t
+asks.execution.EventFiringTas
+kExecuter.execute(EventFiring
+TaskExecuter.java:52)
+	at org.gradle.execution.plan
+.LocalTaskNodeExecutor.execut
+e(LocalTaskNodeExecutor.java:
+42)
+	at org.gradle.execution.task
+graph.DefaultTaskExecutionGra
+ph$InvokeNodeExecutorsAction.
+execute(DefaultTaskExecutionG
+raph.java:331)
+	at org.gradle.execution.task
+graph.DefaultTaskExecutionGra
+ph$InvokeNodeExecutorsAction.
+execute(DefaultTaskExecutionG
+raph.java:318)
+	at org.gradle.execution.task
+graph.DefaultTaskExecutionGra
+ph$BuildOperationAwareExecuti
+onAction.lambda$execute$0(Def
+aultTaskExecutionGraph.java:3
+14)
+	at org.gradle.internal.opera
+tions.CurrentBuildOperationRe
+f.with(CurrentBuildOperationR
+ef.java:85)
+	at org.gradle.execution.task
+graph.DefaultTaskExecutionGra
+ph$BuildOperationAwareExecuti
+onAction.execute(DefaultTaskE
+xecutionGraph.java:314)
+	at org.gradle.execution.task
+graph.DefaultTaskExecutionGra
+ph$BuildOperationAwareExecuti
+onAction.execute(DefaultTaskE
+xecutionGraph.java:303)
+	at org.gradle.execution.plan
+.DefaultPlanExecutor$Executor
+Worker.execute(DefaultPlanExe
+cutor.java:459)
+	at org.gradle.execution.plan
+.DefaultPlanExecutor$Executor
+Worker.run(DefaultPlanExecuto
+r.java:376)
+	at org.gradle.internal.concu
+rrent.ExecutorPolicy$CatchAnd
+RecordFailures.onExecute(Exec
+utorPolicy.java:64)
+	at org.gradle.internal.concu
+rrent.AbstractManagedExecutor
+$1.run(AbstractManagedExecuto
+r.java:48)
+Caused by: org.gradle.workers
+.internal.DefaultWorkerExecut
+or$WorkExecutionException: A 
+failure occurred while 
+executing org.jetbrains.kotli
+n.compilerRunner.GradleCompil
+erRunnerWithWorkers$GradleKot
+linCompilerWorkAction
+	at org.gradle.workers.intern
+al.DefaultWorkerExecutor$Work
+ItemExecution.waitForCompleti
+on(DefaultWorkerExecutor.java
+:287)
+	at org.gradle.internal.work.
+DefaultAsyncWorkTracker.lambd
+a$waitForItemsAndGatherFailur
+es$2(DefaultAsyncWorkTracker.
+java:130)
+	at org.gradle.internal.Facto
+ries$1.create(Factories.java:
+31)
+	at org.gradle.internal.work.
+DefaultWorkerLeaseService.wit
+houtLocks(DefaultWorkerLeaseS
+ervice.java:335)
+	at org.gradle.internal.work.
+DefaultWorkerLeaseService.wit
+houtLocks(DefaultWorkerLeaseS
+ervice.java:318)
+	at org.gradle.internal.work.
+DefaultWorkerLeaseService.wit
+houtLock(DefaultWorkerLeaseSe
+rvice.java:323)
+	at org.gradle.internal.work.
+DefaultAsyncWorkTracker.waitF
+orItemsAndGatherFailures(Defa
+ultAsyncWorkTracker.java:126)
+	at org.gradle.internal.work.
+DefaultAsyncWorkTracker.waitF
+orItemsAndGatherFailures(Defa
+ultAsyncWorkTracker.java:92)
+	at org.gradle.internal.work.
+DefaultAsyncWorkTracker.waitF
+orAll(DefaultAsyncWorkTracker
+.java:78)
+	at org.gradle.internal.work.
+DefaultAsyncWorkTracker.waitF
+orCompletion(DefaultAsyncWork
+Tracker.java:66)
+	at org.gradle.api.internal.t
+asks.execution.TaskExecution$
+3.run(TaskExecution.java:252)
+	at org.gradle.internal.opera
+tions.DefaultBuildOperationRu
+nner$1.execute(DefaultBuildOp
+erationRunner.java:29)
+	at org.gradle.internal.opera
+tions.DefaultBuildOperationRu
+nner$1.execute(DefaultBuildOp
+erationRunner.java:26)
+	at org.gradle.internal.opera
+tions.DefaultBuildOperationRu
+nner$2.execute(DefaultBuildOp
+erationRunner.java:66)
+	at org.gradle.internal.opera
+tions.DefaultBuildOperationRu
+nner$2.execute(DefaultBuildOp
+erationRunner.java:59)
+	at org.gradle.internal.opera
+tions.DefaultBuildOperationRu
+nner.execute(DefaultBuildOper
+ationRunner.java:166)
+	at org.gradle.internal.opera
+tions.DefaultBuildOperationRu
+nner.execute(DefaultBuildOper
+ationRunner.java:59)
+	at org.gradle.internal.opera
+tions.DefaultBuildOperationRu
+nner.run(DefaultBuildOperatio
+nRunner.java:47)
+	at org.gradle.api.internal.t
+asks.execution.TaskExecution.
+executeAction(TaskExecution.j
+ava:229)
+	at org.gradle.api.internal.t
+asks.execution.TaskExecution.
+executeActions(TaskExecution.
+java:212)
+	at org.gradle.api.internal.t
+asks.execution.TaskExecution.
+executeWithPreviousOutputFile
+s(TaskExecution.java:195)
+	at org.gradle.api.internal.t
+asks.execution.TaskExecution.
+execute(TaskExecution.java:16
+2)
+	at org.gradle.internal.execu
+tion.steps.ExecuteStep.execut
+eInternal(ExecuteStep.java:10
+5)
+	at org.gradle.internal.execu
+tion.steps.ExecuteStep.access
+$000(ExecuteStep.java:44)
+	at org.gradle.internal.execu
+tion.steps.ExecuteStep$1.call
+(ExecuteStep.java:59)
+	at org.gradle.internal.execu
+tion.steps.ExecuteStep$1.call
+(ExecuteStep.java:56)
+	at org.gradle.internal.opera
+tions.DefaultBuildOperationRu
+nner$CallableBuildOperationWo
+rker.execute(DefaultBuildOper
+ationRunner.java:209)
+	at org.gradle.internal.opera
+tions.DefaultBuildOperationRu
+nner$CallableBuildOperationWo
+rker.execute(DefaultBuildOper
+ationRunner.java:204)
+	at org.gradle.internal.opera
+tions.DefaultBuildOperationRu
+nner$2.execute(DefaultBuildOp
+erationRunner.java:66)
+	at org.gradle.internal.opera
+tions.DefaultBuildOperationRu
+nner$2.execute(DefaultBuildOp
+erationRunner.java:59)
+	at org.gradle.internal.opera
+tions.DefaultBuildOperationRu
+nner.execute(DefaultBuildOper
+ationRunner.java:166)
+	at org.gradle.internal.opera
+tions.DefaultBuildOperationRu
+nner.execute(DefaultBuildOper
+ationRunner.java:59)
+	at org.gradle.internal.opera
+tions.DefaultBuildOperationRu
+nner.call(DefaultBuildOperati
+onRunner.java:53)
+	at org.gradle.internal.execu
+tion.steps.ExecuteStep.execut
+e(ExecuteStep.java:56)
+	at org.gradle.internal.execu
+tion.steps.ExecuteStep.execut
+e(ExecuteStep.java:44)
+	at org.gradle.internal.execu
+tion.steps.CancelExecutionSte
+p.execute(CancelExecutionStep
+.java:42)
+	at org.gradle.internal.execu
+tion.steps.TimeoutStep.execut
+eWithoutTimeout(TimeoutStep.j
+ava:75)
+	at org.gradle.internal.execu
+tion.steps.TimeoutStep.execut
+e(TimeoutStep.java:55)
+	at org.gradle.internal.execu
+tion.steps.PreCreateOutputPar
+entsStep.execute(PreCreateOut
+putParentsStep.java:50)
+	at org.gradle.internal.execu
+tion.steps.PreCreateOutputPar
+entsStep.execute(PreCreateOut
+putParentsStep.java:28)
+	at org.gradle.internal.execu
+tion.steps.RemovePreviousOutp
+utsStep.execute(RemovePreviou
+sOutputsStep.java:67)
+	at org.gradle.internal.execu
+tion.steps.RemovePreviousOutp
+utsStep.execute(RemovePreviou
+sOutputsStep.java:37)
+	at org.gradle.internal.execu
+tion.steps.BroadcastChangingO
+utputsStep.execute(BroadcastC
+hangingOutputsStep.java:61)
+	at org.gradle.internal.execu
+tion.steps.BroadcastChangingO
+utputsStep.execute(BroadcastC
+hangingOutputsStep.java:26)
+	at org.gradle.internal.execu
+tion.steps.CaptureOutputsAfte
+rExecutionStep.execute(Captur
+eOutputsAfterExecutionStep.ja
+va:69)
+	at org.gradle.internal.execu
+tion.steps.CaptureOutputsAfte
+rExecutionStep.execute(Captur
+eOutputsAfterExecutionStep.ja
+va:46)
+	at org.gradle.internal.execu
+tion.steps.ResolveInputChange
+sStep.execute(ResolveInputCha
+ngesStep.java:40)
+	at org.gradle.internal.execu
+tion.steps.ResolveInputChange
+sStep.execute(ResolveInputCha
+ngesStep.java:29)
+	at org.gradle.internal.execu
+tion.steps.BuildCacheStep.exe
+cuteWithoutCache(BuildCacheSt
+ep.java:189)
+	at org.gradle.internal.execu
+tion.steps.BuildCacheStep.lam
+bda$execute$1(BuildCacheStep.
+java:75)
+	at org.gradle.internal.Eithe
+r$Right.fold(Either.java:175)
+	at org.gradle.internal.execu
+tion.caching.CachingState.fol
+d(CachingState.java:62)
+	at org.gradle.internal.execu
+tion.steps.BuildCacheStep.exe
+cute(BuildCacheStep.java:73)
+	at org.gradle.internal.execu
+tion.steps.BuildCacheStep.exe
+cute(BuildCacheStep.java:48)
+	at org.gradle.internal.execu
+tion.steps.StoreExecutionStat
+eStep.execute(StoreExecutionS
+tateStep.java:46)
+	at org.gradle.internal.execu
+tion.steps.StoreExecutionStat
+eStep.execute(StoreExecutionS
+tateStep.java:35)
+	at org.gradle.internal.execu
+tion.steps.SkipUpToDateStep.e
+xecuteBecause(SkipUpToDateSte
+p.java:75)
+	at org.gradle.internal.execu
+tion.steps.SkipUpToDateStep.l
+ambda$execute$2(SkipUpToDateS
+tep.java:53)
+	at org.gradle.internal.execu
+tion.steps.SkipUpToDateStep.e
+xecute(SkipUpToDateStep.java:
+53)
+	at org.gradle.internal.execu
+tion.steps.SkipUpToDateStep.e
+xecute(SkipUpToDateStep.java:
+35)
+	at org.gradle.internal.execu
+tion.steps.legacy.MarkSnapsho
+ttingInputsFinishedStep.execu
+te(MarkSnapshottingInputsFini
+shedStep.java:37)
+	at org.gradle.internal.execu
+tion.steps.legacy.MarkSnapsho
+ttingInputsFinishedStep.execu
+te(MarkSnapshottingInputsFini
+shedStep.java:27)
+	at org.gradle.internal.execu
+tion.steps.ResolveIncremental
+CachingStateStep.executeDeleg
+ate(ResolveIncrementalCaching
+StateStep.java:49)
+	at org.gradle.internal.execu
+tion.steps.ResolveIncremental
+CachingStateStep.executeDeleg
+ate(ResolveIncrementalCaching
+StateStep.java:27)
+	at org.gradle.internal.execu
+tion.steps.AbstractResolveCac
+hingStateStep.execute(Abstrac
+tResolveCachingStateStep.java
+:71)
+	at org.gradle.internal.execu
+tion.steps.AbstractResolveCac
+hingStateStep.execute(Abstrac
+tResolveCachingStateStep.java
+:39)
+	at org.gradle.internal.execu
+tion.steps.ResolveChangesStep
+.execute(ResolveChangesStep.j
+ava:65)
+	at org.gradle.internal.execu
+tion.steps.ResolveChangesStep
+.execute(ResolveChangesStep.j
+ava:36)
+	at org.gradle.internal.execu
+tion.steps.ValidateStep.execu
+te(ValidateStep.java:107)
+	at org.gradle.internal.execu
+tion.steps.ValidateStep.execu
+te(ValidateStep.java:56)
+	at org.gradle.internal.execu
+tion.steps.AbstractCaptureSta
+teBeforeExecutionStep.execute
+(AbstractCaptureStateBeforeEx
+ecutionStep.java:64)
+	at org.gradle.internal.execu
+tion.steps.AbstractCaptureSta
+teBeforeExecutionStep.execute
+(AbstractCaptureStateBeforeEx
+ecutionStep.java:43)
+	at org.gradle.internal.execu
+tion.steps.AbstractSkipEmptyW
+orkStep.executeWithNonEmptySo
+urces(AbstractSkipEmptyWorkSt
+ep.java:125)
+	at org.gradle.internal.execu
+tion.steps.AbstractSkipEmptyW
+orkStep.execute(AbstractSkipE
+mptyWorkStep.java:61)
+	at org.gradle.internal.execu
+tion.steps.AbstractSkipEmptyW
+orkStep.execute(AbstractSkipE
+mptyWorkStep.java:36)
+	at org.gradle.internal.execu
+tion.steps.legacy.MarkSnapsho
+ttingInputsStartedStep.execut
+e(MarkSnapshottingInputsStart
+edStep.java:38)
+	at org.gradle.internal.execu
+tion.steps.LoadPreviousExecut
+ionStateStep.execute(LoadPrev
+iousExecutionStateStep.java:3
+6)
+	at org.gradle.internal.execu
+tion.steps.LoadPreviousExecut
+ionStateStep.execute(LoadPrev
+iousExecutionStateStep.java:2
+3)
+	at org.gradle.internal.execu
+tion.steps.HandleStaleOutputs
+Step.execute(HandleStaleOutpu
+tsStep.java:75)
+	at org.gradle.internal.execu
+tion.steps.HandleStaleOutputs
+Step.execute(HandleStaleOutpu
+tsStep.java:41)
+	at org.gradle.internal.execu
+tion.steps.AssignMutableWorks
+paceStep.lambda$execute$0(Ass
+ignMutableWorkspaceStep.java:
+35)
+	at org.gradle.api.internal.t
+asks.execution.TaskExecution$
+4.withWorkspace(TaskExecution
+.java:289)
+	at org.gradle.internal.execu
+tion.steps.AssignMutableWorks
+paceStep.execute(AssignMutabl
+eWorkspaceStep.java:31)
+	at org.gradle.internal.execu
+tion.steps.AssignMutableWorks
+paceStep.execute(AssignMutabl
+eWorkspaceStep.java:22)
+	at org.gradle.internal.execu
+tion.steps.ChoosePipelineStep
+.execute(ChoosePipelineStep.j
+ava:40)
+	at org.gradle.internal.execu
+tion.steps.ChoosePipelineStep
+.execute(ChoosePipelineStep.j
+ava:23)
+	at org.gradle.internal.execu
+tion.steps.ExecuteWorkBuildOp
+erationFiringStep.lambda$exec
+ute$2(ExecuteWorkBuildOperati
+onFiringStep.java:67)
+	at org.gradle.internal.execu
+tion.steps.ExecuteWorkBuildOp
+erationFiringStep.execute(Exe
+cuteWorkBuildOperationFiringS
+tep.java:67)
+	at org.gradle.internal.execu
+tion.steps.ExecuteWorkBuildOp
+erationFiringStep.execute(Exe
+cuteWorkBuildOperationFiringS
+tep.java:39)
+	at org.gradle.internal.execu
+tion.steps.IdentityCacheStep.
+execute(IdentityCacheStep.jav
+a:46)
+	at org.gradle.internal.execu
+tion.steps.IdentityCacheStep.
+execute(IdentityCacheStep.jav
+a:34)
+	at org.gradle.internal.execu
+tion.steps.IdentifyStep.execu
+te(IdentifyStep.java:48)
+	at org.gradle.internal.execu
+tion.steps.IdentifyStep.execu
+te(IdentifyStep.java:35)
+	at org.gradle.internal.execu
+tion.impl.DefaultExecutionEng
+ine$1.execute(DefaultExecutio
+nEngine.java:61)
+	at org.gradle.api.internal.t
+asks.execution.ExecuteActions
+TaskExecuter.executeIfValid(E
+xecuteActionsTaskExecuter.jav
+a:127)
+	at org.gradle.api.internal.t
+asks.execution.ExecuteActions
+TaskExecuter.execute(ExecuteA
+ctionsTaskExecuter.java:116)
+	at org.gradle.api.internal.t
+asks.execution.FinalizeProper
+tiesTaskExecuter.execute(Fina
+lizePropertiesTaskExecuter.ja
+va:46)
+	at org.gradle.api.internal.t
+asks.execution.ResolveTaskExe
+cutionModeExecuter.execute(Re
+solveTaskExecutionModeExecute
+r.java:51)
+	at org.gradle.api.internal.t
+asks.execution.SkipTaskWithNo
+ActionsExecuter.execute(SkipT
+askWithNoActionsExecuter.java
+:57)
+	at org.gradle.api.internal.t
+asks.execution.SkipOnlyIfTask
+Executer.execute(SkipOnlyIfTa
+skExecuter.java:74)
+	at org.gradle.api.internal.t
+asks.execution.CatchException
+TaskExecuter.execute(CatchExc
+eptionTaskExecuter.java:36)
+	at org.gradle.api.internal.t
+asks.execution.EventFiringTas
+kExecuter$1.executeTask(Event
+FiringTaskExecuter.java:77)
+	at org.gradle.api.internal.t
+asks.execution.EventFiringTas
+kExecuter$1.call(EventFiringT
+askExecuter.java:55)
+	at org.gradle.api.internal.t
+asks.execution.EventFiringTas
+kExecuter$1.call(EventFiringT
+askExecuter.java:52)
+	at org.gradle.internal.opera
+tions.DefaultBuildOperationRu
+nner$CallableBuildOperationWo
+rker.execute(DefaultBuildOper
+ationRunner.java:209)
+	at org.gradle.internal.opera
+tions.DefaultBuildOperationRu
+nner$CallableBuildOperationWo
+rker.execute(DefaultBuildOper
+ationRunner.java:204)
+	at org.gradle.internal.opera
+tions.DefaultBuildOperationRu
+nner$2.execute(DefaultBuildOp
+erationRunner.java:66)
+	at org.gradle.internal.opera
+tions.DefaultBuildOperationRu
+nner$2.execute(DefaultBuildOp
+erationRunner.java:59)
+	at org.gradle.internal.opera
+tions.DefaultBuildOperationRu
+nner.execute(DefaultBuildOper
+ationRunner.java:166)
+	at org.gradle.internal.opera
+tions.DefaultBuildOperationRu
+nner.execute(DefaultBuildOper
+ationRunner.java:59)
+	at org.gradle.internal.opera
+tions.DefaultBuildOperationRu
+nner.call(DefaultBuildOperati
+onRunner.java:53)
+	at org.gradle.api.internal.t
+asks.execution.EventFiringTas
+kExecuter.execute(EventFiring
+TaskExecuter.java:52)
+	at org.gradle.execution.plan
+.LocalTaskNodeExecutor.execut
+e(LocalTaskNodeExecutor.java:
+42)
+	at org.gradle.execution.task
+graph.DefaultTaskExecutionGra
+ph$InvokeNodeExecutorsAction.
+execute(DefaultTaskExecutionG
+raph.java:331)
+	at org.gradle.execution.task
+graph.DefaultTaskExecutionGra
+ph$InvokeNodeExecutorsAction.
+execute(DefaultTaskExecutionG
+raph.java:318)
+	at org.gradle.execution.task
+graph.DefaultTaskExecutionGra
+ph$BuildOperationAwareExecuti
+onAction.lambda$execute$0(Def
+aultTaskExecutionGraph.java:3
+14)
+	at org.gradle.internal.opera
+tions.CurrentBuildOperationRe
+f.with(CurrentBuildOperationR
+ef.java:85)
+	at org.gradle.execution.task
+graph.DefaultTaskExecutionGra
+ph$BuildOperationAwareExecuti
+onAction.execute(DefaultTaskE
+xecutionGraph.java:314)
+	at org.gradle.execution.task
+graph.DefaultTaskExecutionGra
+ph$BuildOperationAwareExecuti
+onAction.execute(DefaultTaskE
+xecutionGraph.java:303)
+	at org.gradle.execution.plan
+.DefaultPlanExecutor$Executor
+Worker.execute(DefaultPlanExe
+cutor.java:459)
+	at org.gradle.execution.plan
+.DefaultPlanExecutor$Executor
+Worker.run(DefaultPlanExecuto
+r.java:376)
+	at org.gradle.internal.concu
+rrent.ExecutorPolicy$CatchAnd
+RecordFailures.onExecute(Exec
+utorPolicy.java:64)
+	at org.gradle.internal.concu
+rrent.AbstractManagedExecutor
+$1.run(AbstractManagedExecuto
+r.java:48)
+Caused by: org.jetbrains.kotl
+in.gradle.tasks.CompilationEr
+rorException: Compilation 
+error. See log for more 
+details
+	at org.jetbrains.kotlin.grad
+le.tasks.TasksUtilsKt.throwEx
+ceptionIfCompilationFailed(ta
+sksUtils.kt:20)
+	at org.jetbrains.kotlin.comp
+ilerRunner.GradleKotlinCompil
+erWork.run(GradleKotlinCompil
+erWork.kt:141)
+	at org.jetbrains.kotlin.comp
+ilerRunner.GradleCompilerRunn
+erWithWorkers$GradleKotlinCom
+pilerWorkAction.execute(Gradl
+eCompilerRunnerWithWorkers.kt
+:73)
+	at org.gradle.workers.intern
+al.DefaultWorkerServer.execut
+e(DefaultWorkerServer.java:63
+)
+	at org.gradle.workers.intern
+al.NoIsolationWorkerFactory$1
+$1.create(NoIsolationWorkerFa
+ctory.java:66)
+	at org.gradle.workers.intern
+al.NoIsolationWorkerFactory$1
+$1.create(NoIsolationWorkerFa
+ctory.java:62)
+	at org.gradle.internal.class
+loader.ClassLoaderUtils.execu
+teInClassloader(ClassLoaderUt
+ils.java:100)
+	at org.gradle.workers.intern
+al.NoIsolationWorkerFactory$1
+.lambda$execute$0(NoIsolation
+WorkerFactory.java:62)
+	at org.gradle.workers.intern
+al.AbstractWorker$1.call(Abst
+ractWorker.java:44)
+	at org.gradle.workers.intern
+al.AbstractWorker$1.call(Abst
+ractWorker.java:41)
+	at org.gradle.internal.opera
+tions.DefaultBuildOperationRu
+nner$CallableBuildOperationWo
+rker.execute(DefaultBuildOper
+ationRunner.java:209)
+	at org.gradle.internal.opera
+tions.DefaultBuildOperationRu
+nner$CallableBuildOperationWo
+rker.execute(DefaultBuildOper
+ationRunner.java:204)
+	at org.gradle.internal.opera
+tions.DefaultBuildOperationRu
+nner$2.execute(DefaultBuildOp
+erationRunner.java:66)
+	at org.gradle.internal.opera
+tions.DefaultBuildOperationRu
+nner$2.execute(DefaultBuildOp
+erationRunner.java:59)
+	at org.gradle.internal.opera
+tions.DefaultBuildOperationRu
+nner.execute(DefaultBuildOper
+ationRunner.java:166)
+	at org.gradle.internal.opera
+tions.DefaultBuildOperationRu
+nner.execute(DefaultBuildOper
+ationRunner.java:59)
+	at org.gradle.internal.opera
+tions.DefaultBuildOperationRu
+nner.call(DefaultBuildOperati
+onRunner.java:53)
+	at org.gradle.workers.intern
+al.AbstractWorker.executeWrap
+pedInBuildOperation(AbstractW
+orker.java:41)
+	at org.gradle.workers.intern
+al.NoIsolationWorkerFactory$1
+.execute(NoIsolationWorkerFac
+tory.java:59)
+	at org.gradle.workers.intern
+al.DefaultWorkerExecutor.lamb
+da$submitWork$0(DefaultWorker
+Executor.java:174)
+	at org.gradle.internal.work.
+DefaultConditionalExecutionQu
+eue$ExecutionRunner.runExecut
+ion(DefaultConditionalExecuti
+onQueue.java:194)
+	at org.gradle.internal.work.
+DefaultConditionalExecutionQu
+eue$ExecutionRunner.access$70
+0(DefaultConditionalExecution
+Queue.java:127)
+	at org.gradle.internal.work.
+DefaultConditionalExecutionQu
+eue$ExecutionRunner$1.run(Def
+aultConditionalExecutionQueue
+.java:169)
+	at org.gradle.internal.Facto
+ries$1.create(Factories.java:
+31)
+	at org.gradle.internal.work.
+DefaultWorkerLeaseService.wit
+hLocks(DefaultWorkerLeaseServ
+ice.java:263)
+	at org.gradle.internal.work.
+DefaultWorkerLeaseService.run
+AsWorkerThread(DefaultWorkerL
+easeService.java:127)
+	at org.gradle.internal.work.
+DefaultWorkerLeaseService.run
+AsWorkerThread(DefaultWorkerL
+easeService.java:132)
+	at org.gradle.internal.work.
+DefaultConditionalExecutionQu
+eue$ExecutionRunner.runBatch(
+DefaultConditionalExecutionQu
+eue.java:164)
+	at org.gradle.internal.work.
+DefaultConditionalExecutionQu
+eue$ExecutionRunner.run(Defau
+ltConditionalExecutionQueue.j
+ava:133)
+	... 2 more
+
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 10s
+31 actionable tasks: 31 executed

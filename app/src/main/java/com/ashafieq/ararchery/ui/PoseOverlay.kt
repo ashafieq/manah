@@ -14,8 +14,16 @@ class PoseOverlay(context: Context, attrs: AttributeSet?) : View(context, attrs)
             invalidate()
         }
 
+    var isFrontCamera: Boolean = true
+        set(value) {
+            field = value
+            invalidate()
+        }
+
     var shotCount: Int = 0
     var phaseText: String = ""
+    var elbowAngle: String = ""
+    var warningText: String = ""
 
     private val circlePaintLeft = Paint().apply {
         color = Color.BLUE
@@ -34,8 +42,18 @@ class PoseOverlay(context: Context, attrs: AttributeSet?) : View(context, attrs)
     }
     private val textPaint = Paint().apply {
         color = Color.GREEN
-        textSize = 48f
+        textSize = 80f
         typeface = Typeface.DEFAULT_BOLD
+    }
+    private val warningPaint = Paint().apply {
+        color = Color.RED
+        textSize = 90f
+        typeface = Typeface.DEFAULT_BOLD
+        textAlign = Paint.Align.CENTER
+    }
+    private val arcPaint = Paint().apply {
+        color = Color.parseColor("#80FFD700") // Semi-transparent yellow
+        style = Paint.Style.FILL
     }
 
     override fun onDraw(canvas: Canvas) {
@@ -84,8 +102,55 @@ class PoseOverlay(context: Context, attrs: AttributeSet?) : View(context, attrs)
 
         for ((start, end) in connections) drawLine(start, end)
 
-        // Tambahkan teks status di layar
-        canvas.drawText("Fase: $phaseText", 30f, 60f, textPaint)
-        canvas.drawText("Tembakan: $shotCount", 30f, 120f, textPaint)
+        // Tambahkan teks status di layar (agak dibawah)
+        if (phaseText.isNotEmpty()) {
+            canvas.drawText("Fase: $phaseText", 30f, 600f, textPaint)
+        }
+        if (shotCount != -1) {
+            canvas.drawText("Shot: $shotCount", 30f, 700f, textPaint)
+        }
+
+        // Draw Elbow Angle if available
+        if (elbowAngle.isNotEmpty()) {
+            val isFront = isFrontCamera
+            val targetShoulder = landmarks.getOrNull(if (isFront) 11 else 12)
+            val targetElbow = landmarks.getOrNull(if (isFront) 13 else 14)
+            val targetWrist = landmarks.getOrNull(if (isFront) 15 else 16)
+
+            if (targetShoulder != null && targetElbow != null && targetWrist != null) {
+                val ex = targetElbow.x() * width
+                val ey = targetElbow.y() * height
+                val sx = targetShoulder.x() * width
+                val sy = targetShoulder.y() * height
+                val wx = targetWrist.x() * width
+                val wy = targetWrist.y() * height
+
+                // Draw Arc
+                val radius = 80f
+                val rect = RectF(ex - radius, ey - radius, ex + radius, ey + radius)
+                
+                // Calculate angles for vectors
+                val angleShoulder = Math.toDegrees(Math.atan2((sy - ey).toDouble(), (sx - ex).toDouble()))
+                val angleWrist = Math.toDegrees(Math.atan2((wy - ey).toDouble(), (wx - ex).toDouble()))
+                
+                // Normalize angles to 0-360
+                val startAngle = angleWrist.toFloat()
+                var sweepAngle = (angleShoulder - angleWrist).toFloat()
+                
+                // Adjust sweep to be the inner angle
+                if (sweepAngle < -180) sweepAngle += 360
+                if (sweepAngle > 180) sweepAngle -= 360
+
+                canvas.drawArc(rect, startAngle, sweepAngle, true, arcPaint)
+
+                // Draw Text near elbow
+                canvas.drawText(elbowAngle, ex + 20f, ey - 20f, textPaint)
+            }
+        }
+
+        // Draw Warning Text if any (Top Center)
+        if (warningText.isNotEmpty()) {
+            canvas.drawText(warningText, width / 2f, 150f, warningPaint)
+        }
     }
 }

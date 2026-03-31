@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="purple_500">#6200EE</color>
+    <color name="background_navy">#1A1C30</color>
+    <color name="card_navy">#22243A</color>
+    <color name="primary_red">#AF1E2D</color>
     <color name="white">#FFFFFF</color>
-    <color name="teal_200">#03DAC5</color>
-    <color name="blue">#5C7CFA</color>
+    <color name="gray">#8C8C8C</color>
+    <color name="text_hint">#969696</color>
 </resources>
